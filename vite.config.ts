@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    outDir: 'docs',
+    outDir: 'dist',
   },
   // Set base to root for custom domain deployment
   base: '/',
