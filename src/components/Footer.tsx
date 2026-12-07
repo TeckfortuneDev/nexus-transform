@@ -9,6 +9,7 @@ import {
   Phone,
   ExternalLink
 } from 'lucide-react';
+import logoAsset from '@/assets/teckfortune-logo.png.asset.json';
 
 const Footer = () => {
   const footerSections = [
@@ -100,13 +101,8 @@ const Footer = () => {
           <div className="lg:col-span-2 space-y-6">
             <div>
               <div className="flex items-center mb-4">
-                <div className="relative w-12 h-12 bg-gradient-maroon rounded-xl flex items-center justify-center mr-3 hover:scale-110 transition-transform duration-300">
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary via-black-accent to-white-accent opacity-90"></div>
-                  <span className="relative text-2xl font-bold text-primary-foreground drop-shadow-lg">T</span>
-                </div>
-                <div>
-                  <h1 className="text-xl font-poppins font-bold">TeckFortune</h1>
-                  <p className="text-sm text-primary-foreground/60">Digital Transformation</p>
+                <div className="inline-flex items-center justify-center bg-white rounded-xl px-4 py-3 ring-1 ring-black/10 shadow-lg shadow-black/25">
+                  <img src={logoAsset.url} alt="TeckFortune" className="h-10 w-auto" />
                 </div>
               </div>
               

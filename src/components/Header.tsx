@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import logoAsset from '@/assets/teckfortune-logo.png.asset.json';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,18 +20,11 @@ const Header = () => {
         <div className="flex justify-between items-center h-20">
           {/* TeckFortune Logo */}
           <div className="flex-shrink-0">
-            <div className="flex items-center">
-              <div className="relative w-12 h-12 bg-gradient-maroon rounded-xl flex items-center justify-center mr-3 hover:scale-110 transition-transform duration-300">
-                {/* Maroonish Red (80%), Black (10%), White (10%) */}
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary via-black-accent to-white-accent opacity-90"></div>
-                <span className="relative text-2xl font-bold text-primary-foreground drop-shadow-lg">T</span>
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <a href="#" className="group flex items-center">
+              <div className="flex items-center justify-center bg-white rounded-xl px-3 py-2.5 ring-1 ring-black/10 shadow-lg shadow-black/25 transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-xl">
+                <img src={logoAsset.url} alt="TeckFortune" className="h-9 w-auto" />
               </div>
-              <div>
-                <h1 className="text-xl font-poppins font-bold text-gradient-maroon">TeckFortune</h1>
-                <p className="text-xs text-muted-foreground">Digital Transformation</p>
-              </div>
-            </div>
+            </a>
           </div>
 
           {/* Desktop Navigation */}
