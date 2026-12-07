@@ -34,8 +34,9 @@ const Careers = () => {
       salary: '$116,771.00 per Annum',
       education: 'Master\'s Degree or foreign equivalent in IT or CS or CIS or ENGG. along with 12 months of related work experience',
       schedule: '9:00 am – 6:00 pm, Monday – Friday',
-      contact: 'Director:  Hari Priya Vallabahneni',
-      address: '8875 Hidden River Parkway, Suite # 300, Tampa, FL 33637',
+      contact: 'Director: Hari Priya Vallabahneni',
+      email: 'hr@teckfortune.com',
+      address: '8875 Hidden River Parkway, Suite 300, Tampa, FL 33637',
       color: 'accent',
       featured: true,
       openingDate: '07/14/2025',
@@ -206,6 +207,11 @@ const Careers = () => {
                                 <span className="text-sm font-medium text-foreground">Contact:</span>
                               </div>
                               <p className="text-sm text-muted-foreground ml-6">{job.contact}</p>
+                              <p className="text-sm text-muted-foreground ml-6">
+                                <a href={`mailto:${job.email}?subject=Application for ${encodeURIComponent(job.title)}`} className="hover:text-accent transition-colors">
+                                  {job.email}
+                                </a>
+                              </p>
                               {job.address && (
                                 <p className="text-sm text-muted-foreground ml-6">{job.address}</p>
                               )}
@@ -236,15 +242,18 @@ const Careers = () => {
 
                     {/* Right Side - Apply Button */}
                     <div className="lg:ml-6">
-                      <Button 
+                      <Button
+                        asChild
                         className={`${isAccent ? 'btn-glass-accent' : 'btn-glass-gold'} group px-8 py-3 hover-glow`}
                       >
-                        {job.featured ? 'Apply via Email' : 'Apply Now'}
-                        {job.featured ? (
-                          <Mail className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        ) : (
-                          <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        )}
+                        <a href={`mailto:${job.email}?subject=Application for ${encodeURIComponent(job.title)}`}>
+                          {job.featured ? 'Apply via Email' : 'Apply Now'}
+                          {job.featured ? (
+                            <Mail className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          ) : (
+                            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          )}
+                        </a>
                       </Button>
                     </div>
                   </div>

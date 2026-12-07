@@ -118,17 +118,24 @@ const Footer = () => {
 
             {/* Contact Info */}
             <div className="space-y-3">
-              <div className="flex items-center">
-                <MapPin className="w-5 h-5 text-accent mr-3" />
-                <span className="text-sm">8875 Hidden River Parkway, Suite # 300, Tampa, FL 33637</span>
+              <div className="flex items-start">
+                <MapPin className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+                <address className="text-sm not-italic leading-relaxed">
+                  8875 Hidden River Parkway, Suite 300<br />
+                  Tampa, FL 33637
+                </address>
               </div>
               <div className="flex items-center">
-                <Phone className="w-5 h-5 text-accent mr-3" />
-                <span className="text-sm">+1 (555) 123-4567</span>
+                <Phone className="w-5 h-5 text-accent mr-3 flex-shrink-0" />
+                <a href="tel:+16562051648" className="text-sm hover:text-accent transition-colors">
+                  (656) 205-1648
+                </a>
               </div>
               <div className="flex items-center">
-                <Mail className="w-5 h-5 text-accent mr-3" />
-                <span className="text-sm">hello@teckfortune.com</span>
+                <Mail className="w-5 h-5 text-accent mr-3 flex-shrink-0" />
+                <a href="mailto:hr@teckfortune.com" className="text-sm hover:text-accent transition-colors">
+                  hr@teckfortune.com
+                </a>
               </div>
             </div>
 

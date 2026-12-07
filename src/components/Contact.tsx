@@ -52,9 +52,9 @@ const Contact = () => {
   const offices = [
     {
       city: 'Tampa',
-      address: '8875 Hidden River Parkway, Suite # 300',
-      phone: '+1 (555) 123-4567',
-      email: 'support@teckfortune.com',
+      address: '8875 Hidden River Parkway, Suite 300, Tampa, FL 33637',
+      phone: '(656) 205-1648',
+      email: 'hr@teckfortune.com',
       timezone: 'EST'
     }
   ];
@@ -125,7 +125,7 @@ const Contact = () => {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="john@company.com"
+                        placeholder="hr@teckfortune.com"
                         required
                         className="w-full"
                       />
@@ -154,7 +154,7 @@ const Contact = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+1 (555) 123-4567"
+                        placeholder="(656) 205-1648"
                         className="w-full"
                       />
                     </div>
@@ -230,7 +230,9 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-primary">Call Us</p>
-                      <p className="text-sm text-muted-foreground">+1 (555) 123-4567</p>
+                      <a href="tel:+16562051648" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                        (656) 205-1648
+                      </a>
                     </div>
                   </div>
 
@@ -240,7 +242,9 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-primary">Email Us</p>
-                      <p className="text-sm text-muted-foreground">hello@techconsult.com</p>
+                      <a href="mailto:hr@teckfortune.com" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                        hr@teckfortune.com
+                      </a>
                     </div>
                   </div>
 
@@ -278,8 +282,12 @@ const Contact = () => {
                           <h4 className="font-semibold text-primary">{office.city}</h4>
                           <p className="text-sm text-muted-foreground mb-2">{office.address}</p>
                           <div className="space-y-1 text-xs text-muted-foreground">
-                            <p>📞 {office.phone}</p>
-                            <p>✉️ {office.email}</p>
+                            <p>
+                              📞 <a href={`tel:+1${office.phone.replace(/\D/g, '')}`} className="hover:text-accent transition-colors">{office.phone}</a>
+                            </p>
+                            <p>
+                              ✉️ <a href={`mailto:${office.email}`} className="hover:text-accent transition-colors">{office.email}</a>
+                            </p>
                             <p>🕒 {office.timezone}</p>
                           </div>
                         </div>
